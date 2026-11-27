@@ -106,7 +106,7 @@ export default async function ReasoningPage() {
                 {Number(plausibility.answer.posterior).toFixed(3)}
               </strong>
             </p>
-            This is where the latest plausibilty problem and updated chance a flagged case is real.
+            This shows the latest plausibilty problem's updated chances that a flagged case is real.
           </div>
         ) : (
           <p className="mt-3 text-muted">No plausibility probe yet.</p>
