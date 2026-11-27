@@ -47,7 +47,7 @@ export default async function ReasoningPage() {
       <h1 className="mt-3 text-4xl font-bold">My Reasoning &amp; Uncertainty Service</h1>
       <p className="mt-4 max-w-prose text-muted">
         This service looks at every new argument shape, checks validity, and either accepts or
-        rejects the argument based on whether it believes the argument&apos;s conditions, and
+        rejects the argument based on whether it believes the argument conditions, and
         reports the expected payoff.
       </p>
 
@@ -106,8 +106,7 @@ export default async function ReasoningPage() {
                 {Number(plausibility.answer.posterior).toFixed(3)}
               </strong>
             </p>
-            {/* TODO(yours): one sentence a manager could read, e.g. what this
-                posterior means for the flagged case (Station 2.3). */}
+            This is where the latest plausibilty problem and updated chance a flagged case is real.
           </div>
         ) : (
           <p className="mt-3 text-muted">No plausibility probe yet.</p>
@@ -138,8 +137,7 @@ export default async function ReasoningPage() {
                 {Number(bernoulli.answer.probabilityStatement).toFixed(2)}
               </span>
             </p>
-            {/* TODO(yours): one sentence on what the expected payoff does and
-                does not promise (Station 2.4). */}
+            This shows expected payoff, which is the average taken off of many plays that tracks success and failure. 
           </div>
         ) : (
           <p className="mt-3 text-muted">No Bernoulli probe yet.</p>
