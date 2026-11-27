@@ -45,10 +45,10 @@ export default async function ReasoningPage() {
         Lane 2 · live decision service
       </p>
       <h1 className="mt-3 text-4xl font-bold">My Reasoning &amp; Uncertainty Service</h1>
-      {/* TODO(yours): one sentence, your words, on what this service does. */}
       <p className="mt-4 max-w-prose text-muted">
-        Below is the most recent problem my API solved, for each of the three problem types it
-        speaks. Every number on this page comes from the same live data my API answered with.
+        This service looks at every new argument shape, checks validity, and either accepts or
+        rejects the argument based on whether it believes the argument&apos;s conditions, and
+        reports the expected payoff.
       </p>
 
       {/* ── Latest syllogism audit ─────────────────────────────────────── */}
@@ -75,11 +75,10 @@ export default async function ReasoningPage() {
             </p>
             {/* TODO(yours): rewrite this explanation so it sounds like you (Station 2.1). */}
             <p className="mt-2 max-w-prose text-sm text-muted">
-              How the service decided: it ignores the story and reads only the shape of
-              the argument. The rule promises that the if-part brings the then-part, so
-              only two observations prove anything: the if-part being true, or the
-              then-part being false. Every other shape proves nothing, no matter how
-              believable the story feels.
+              The service, which focuses soley on argument shape, makes its decision based off of the central rule that follows 
+              if-than reasonoing. If the first part of the statement is true, the second part must also be true. This applies for
+              the second part of the statement being false, proving the first part is false as well. Any other case proves nothing
+              regardless of the story.
             </p>
           </div>
         ) : (
