@@ -43,11 +43,9 @@ export default async function CausalityPage() {
           ? `Changing ${ctx.xLabel} would change ${ctx.yLabel}`
           : `Changing ${ctx.xLabel} would not change ${ctx.yLabel}`}
       </h1>
-      {/* TODO(yours): one sentence, your words, on what this service does. */}
       <p className="mt-4 max-w-prose text-muted">
-        My auditor reads a dataset and the story behind it, decides which causal structure
-        produced the data, and says whether the pattern is a cause or a coincidence. Every number
-        on this page comes from the same saved answer my API gave.
+        The auditor looks at the dataset and story, evaluates if there is any causal relationship
+        shown in the data, and reports if the pattern is causal or coincidental.
       </p>
 
       <section className="mt-10">
@@ -93,13 +91,11 @@ export default async function CausalityPage() {
           x1={String(ctx.x1)}
           yLabel={String(ctx.yLabel)}
         />
-        {/* TODO(yours): one or two sentences a manager could read: what the
-            comparison shows, and why the story about the third variable
-            decides which row to trust (Stations 4.4 and 4.5). */}
         <p className="mt-3 max-w-prose text-muted">
-          The top row compares the two groups over all the data. The rows below compare them
-          within each level of {String(ctx.zLabel)}. Which row to trust depends on the story about{" "}
-          {String(ctx.zLabel)}, not on which gap is bigger.
+          The top row compares the two groups across all the dataset. The rows below compare the corresponding groups
+          within each level of the third variable. We can recall the story about &ldquo;Doc Dreamy &amp; Doc Duck&rdquo; when analyzing the third variable
+          to conclude which row to trust. If the third variable acts as a mediator or collider (came before and steered the other variables),
+          lower rows will be more reliable.
         </p>
       </section>
 
@@ -111,8 +107,11 @@ export default async function CausalityPage() {
           alt={`DAG of ${STRUCTURE_NAMES[structure] ?? structure}: X is ${ctx.xLabel}, Z is ${ctx.zLabel}, Y is ${ctx.yLabel}.`}
           className="mt-3 w-full max-w-md rounded-lg border border-line bg-white p-3"
         />
-        {/* TODO(yours): one sentence connecting the picture to the verdict:
-            which arrow (or missing arrow) makes it causal or not. */}
+        <p className="mt-3 max-w-prose text-muted">
+          This image shows the result of the audit. X is the variable that you can change, Y is the outcome, and Z represents the third
+          variable. Causal relationships have an arrow connecting X to Y (either straight or through Z), and non causal relationships miss this
+          X to Y connection.
+        </p>
         <p className="mt-3 max-w-prose text-muted">
           {answer.causal
             ? `Changing ${ctx.xLabel} changes ${ctx.yLabel}: an arrow runs from ${ctx.xLabel} to ${ctx.yLabel}, directly or through ${ctx.zLabel}.`
