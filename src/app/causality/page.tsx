@@ -100,8 +100,9 @@ export default async function CausalityPage() {
         <p className="mt-6 max-w-prose text-muted">
           The top row compares the two groups across the whole dataset. The rows below compare the corresponding groups
           within each level of the third variable. We can recall the story about &ldquo;Doc Dreamy &amp; Doc Duck&rdquo; when analyzing the third variable
-          to conclude which row to trust. If the third variable acts as a mediator or collider (came before and steered the other variables),
-          lower rows will be more reliable.
+          to conclude which row to trust. If the third variable acts as a collider (as in the Doc Dreamy case), it comes after the other variables and is their common effect.
+          Since the two groups match in the top row, and a gap appears in lower rows after you split them on that collider, this would result in a false pattern and proves we 
+          can trust the top row. 
         </p>
       </section>
 
