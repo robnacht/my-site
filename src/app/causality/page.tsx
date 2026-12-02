@@ -33,6 +33,7 @@ export default async function CausalityPage() {
   const ctx = probe.context;
   const structure = String(answer.structure);
   const outcome = String(ctx.yLabel).replace(/\s*\(\$\)/g, "");
+  const choice = String(ctx.xLabel).replace(/([a-z])([A-Z])/g, "$1-$2");
 
   return (
     <main className="mx-auto max-w-3xl px-6 py-14">
@@ -44,8 +45,8 @@ export default async function CausalityPage() {
         style={{ lineHeight: 1.45 }}
       >
         {answer.causal
-          ? `Changing ${ctx.xLabel} would change ${outcome}`
-          : `Changing ${ctx.xLabel} would not change ${outcome}`}
+          ? `Changing ${choice} would change ${outcome}`
+          : `Changing ${choice} would not change ${outcome}`}
       </h1>
       <p className="mt-4 max-w-prose text-muted">
         The auditor looks at the dataset and story, evaluates if there is any causal relationship
