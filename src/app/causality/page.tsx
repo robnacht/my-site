@@ -35,10 +35,10 @@ export default async function CausalityPage() {
 
   return (
     <main className="mx-auto max-w-3xl px-6 py-14">
-      <p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent">
-        Lane 4 · live causality audit
+      <p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent underline">
+        Lane 4 · Live Causality Audit
       </p>
-      <h1 className="mt-3 text-4xl font-bold">
+      <h1 className="mt-3 text-4xl font-bold underline">
         {answer.causal
           ? `Changing ${ctx.xLabel} would change ${ctx.yLabel}`
           : `Changing ${ctx.xLabel} would not change ${ctx.yLabel}`}
@@ -49,12 +49,12 @@ export default async function CausalityPage() {
       </p>
 
       <section className="mt-10">
-        <h2 className="text-2xl font-bold">The latest audit</h2>
+        <h2 className="text-2xl font-bold">The Latest Audit</h2>
         <p className="mt-2 max-w-prose text-muted">{String(ctx.narrative)}</p>
       </section>
 
       <section className="mt-10">
-        <h2 className="text-2xl font-bold">The verdict</h2>
+        <h2 className="text-2xl font-bold">The Verdict</h2>
         <ul className="mt-3 space-y-1 text-lg">
           <li>
             Verdict:{" "}
@@ -84,7 +84,7 @@ export default async function CausalityPage() {
       </section>
 
       <section className="mt-10">
-        <h2 className="text-2xl font-bold">The evidence</h2>
+        <h2 className="text-2xl font-bold">The Evidence</h2>
         <StratifiedComparison
           summary={summary}
           x0={String(ctx.x0)}
@@ -100,7 +100,7 @@ export default async function CausalityPage() {
       </section>
 
       <section className="mt-10">
-        <h2 className="text-2xl font-bold">The causal structure</h2>
+        <h2 className="text-2xl font-bold">The Causal Structure</h2>
         <img
           data-causality="dag"
           src={`/images/causality/${structure}.png`}

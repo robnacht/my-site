@@ -94,8 +94,8 @@ export default async function CapstonePage() {
 
   return (
     <main className="mx-auto max-w-3xl px-6 py-14">
-      <p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent">Lane 5</p>
-      <h1 className="mt-3 font-heading text-4xl font-bold">Capstone</h1>
+      <p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent underline">Lane 5</p>
+      <h1 className="mt-3 font-heading text-4xl font-bold underline">Capstone</h1>
 
       <section className="mt-10">
         <h2 className="font-heading text-2xl font-bold">Recommendation</h2>

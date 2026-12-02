@@ -29,10 +29,10 @@ export default async function SimulatorPage() {
 
   return (
     <main className="mx-auto max-w-3xl px-6 py-14">
-      <p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent">
+      <p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent underline">
         Lane 3 · live decision service
       </p>
-      <h1 className="mt-3 text-4xl font-bold">
+      <h1 className="mt-3 text-4xl font-bold underline">
         Stake {stakePct}% each year: it leaves the typical investor best off
       </h1>
       {/* TODO(yours): one sentence, your words, on what this service does. */}
@@ -42,7 +42,7 @@ export default async function SimulatorPage() {
       </p>
 
       <section className="mt-10">
-        <h2 className="text-2xl font-bold">The latest game</h2>
+        <h2 className="text-2xl font-bold">The Latest Game</h2>
         <p className="mt-2 max-w-prose text-muted">{String(problem.scenario)}</p>
         <p className="mt-2 text-sm text-muted">
           Heads: the staked part grows {Number(problem.upPct)}%. Tails: it shrinks{" "}
@@ -52,7 +52,7 @@ export default async function SimulatorPage() {
       </section>
 
       <section className="mt-10">
-        <h2 className="text-2xl font-bold">The recommendation</h2>
+        <h2 className="text-2xl font-bold">The Recommendation</h2>
         <ul className="mt-3 space-y-1 text-lg">
           <li>
             Recommended stake fraction:{" "}
@@ -67,7 +67,7 @@ export default async function SimulatorPage() {
             </strong>
           </li>
           <li>
-            Probability of ending below the buy-in:{" "}
+            Probability of Ending Below the Buy-In:{" "}
             <strong data-simulator="prob-loss" className="text-accent">
               {Number(answer.probLoss).toFixed(3)}
             </strong>
@@ -78,7 +78,7 @@ export default async function SimulatorPage() {
       </section>
 
       <section className="mt-10">
-        <h2 className="text-2xl font-bold">How every stake turned out</h2>
+        <h2 className="text-2xl font-bold">How Every Stake Turned Out</h2>
         <CandidateOutcomes
           candidates={candidates}
           buyIn={Number(problem.buyIn)}
@@ -92,7 +92,7 @@ export default async function SimulatorPage() {
       </section> 
 
       <section className="mt-10">
-        <h2 className="text-2xl font-bold">The model behind it</h2>
+        <h2 className="text-2xl font-bold">The Model Behind It</h2>
         <img
           data-simulator="dag"
           src="/images/dag.png"

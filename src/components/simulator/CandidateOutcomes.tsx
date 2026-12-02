@@ -21,8 +21,14 @@ export function CandidateOutcomes({
   recommended: number;
 }) {
   const values = [buyIn, ...candidates.flatMap((c) => [c.p5, c.p95])].map((v) => Math.max(1, v));
-  const lo = Math.log(Math.min(...values));
-  const hi = Math.log(Math.max(...values));
+  const dataLo = Math.log(Math.min(...values));
+  const dataHi = Math.log(Math.max(...values));
+  // Equal log-space on both sides of the buy-in, so the dashed line and the
+  // stake ranges sit in the middle of the chart instead of crowding the right.
+  const mid = Math.log(Math.max(1, buyIn));
+  const half = Math.max(mid - dataLo, dataHi - mid) || 1;
+  const lo = mid - half;
+  const hi = mid + half;
   // Position of a dollar amount across the chart, from 0% (left) to 100% (right).
   const pos = (v: number) => ((Math.log(Math.max(1, v)) - lo) / (hi - lo || 1)) * 100;
   const money = (v: number) => `$${Math.round(v).toLocaleString("en-US")}`;

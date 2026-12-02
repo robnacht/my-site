@@ -17,10 +17,10 @@ export function ComingSoon({
 }) {
   return (
     <main className="mx-auto max-w-3xl px-6 py-14">
-      <p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent">
+      <p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent underline">
         Lane {lane} · coming soon
       </p>
-      <h1 className="mt-3 text-4xl font-bold">{title}</h1>
+      <h1 className="mt-3 text-4xl font-bold underline">{title}</h1>
       <p className="mt-5 max-w-prose text-lg text-muted">{description}</p>
       <div className="mt-8 rounded-xl border border-line bg-surface p-6 text-sm text-muted">
         <p>

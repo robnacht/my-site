@@ -41,10 +41,10 @@ export default async function ReasoningPage() {
 
   return (
     <main className="mx-auto max-w-3xl px-6 py-14">
-      <p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent">
+      <p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent underline">
         Lane 2 · live decision service
       </p>
-      <h1 className="mt-3 text-4xl font-bold">My Reasoning &amp; Uncertainty Service</h1>
+      <h1 className="mt-3 text-4xl font-bold underline">My Reasoning &amp; Uncertainty Service</h1>
       <p className="mt-4 max-w-prose text-muted">
         This service looks at every new argument shape, checks validity, and either accepts or
         rejects the argument based on whether it believes the argument conditions, and
