@@ -47,11 +47,9 @@ export default function HomePage() {
 
       {/* ── Portfolio of decision services ───────────────────────────── */}
       <section className="mt-14">
-        <h2 className="text-2xl font-bold">A portfolio of decision services</h2>
-        <p className="mt-2 max-w-prose text-muted">
-          Over the semester this site grows one live decision service per lane. Here&apos;s
-          what&apos;s coming:
-        </p>
+        <h2 className="text-center text-2xl font-bold capitalize underline">
+          A portfolio of decision services
+        </h2>
         <ul className="mt-6 grid gap-4 sm:grid-cols-2">
           {SERVICES.map((s) => (
             <li key={s.lane} className="rounded-xl border border-line bg-surface p-5">
