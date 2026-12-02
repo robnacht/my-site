@@ -60,7 +60,7 @@ export const profile = {
    * A short bio for your home page: two or three sentences, written like
    * a person, not a resume. What are you studying? What do you care about?
    */
-  bio: "I am currently enrolled in the Alfred Lerner College of Business & Economics at the University of Delaware, studying international business. This site will work as my live portfolio (every course challenge deploys here as a live service.)",
+  bio: "I am currently enrolled in the Alfred Lerner College of Business & Economics at the University of Delaware, studying international business. This site will update and change as the course progresses.",
 
   /**
    * Your GitHub repo URL. The course platform reads this from /api/health to
