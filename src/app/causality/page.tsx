@@ -105,7 +105,7 @@ export default async function CausalityPage() {
           data-causality="dag"
           src={`/images/causality/${structure}.png`}
           alt={`DAG of ${STRUCTURE_NAMES[structure] ?? structure}: X is ${ctx.xLabel}, Z is ${ctx.zLabel}, Y is ${ctx.yLabel}.`}
-          className="mt-3 mb-6 w-full max-w-md rounded-lg border border-line bg-white p-3"
+          className="mx-auto mt-3 mb-6 block w-full max-w-md rounded-lg border border-line bg-white p-3"
         />
         <p className="mt-6 max-w-prose text-muted">
           This image shows the result of the audit. X is the variable that you can change, Y is the outcome, and Z represents the third

@@ -26,7 +26,7 @@ export function StratifiedComparison({
   const fmt = (v: number) => v.toFixed(2);
 
   return (
-    <figure className="mt-4 mb-6 rounded-lg border border-line bg-surface p-4">
+    <figure className="mx-auto mt-4 mb-6 w-full rounded-lg border border-line bg-surface p-4">
       <div className="space-y-6">
         {summary.groups.map((g, i) => {
           const gap = g.mean1 - g.mean0;
