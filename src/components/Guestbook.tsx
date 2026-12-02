@@ -8,6 +8,59 @@ interface Entry {
   created_at: string;
 }
 
+function Signature({ entry }: { entry: Entry }) {
+  return (
+    <li className="rounded-xl border border-line p-4">
+      <p className="text-sm">{entry.message}</p>
+      <p className="mt-1 text-xs text-muted">
+        — {entry.name}
+        {entry.created_at && `, ${new Date(entry.created_at).toLocaleDateString()}`}
+      </p>
+    </li>
+  );
+}
+
+function GuestbookList({ entries }: { entries: Entry[] }) {
+  const [expanded, setExpanded] = useState(false);
+  const ordered = [...entries].sort(
+    (a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime(),
+  );
+  const latest = ordered.slice(0, 5);
+  const older = ordered.slice(5);
+
+  return (
+    <div className="mt-5">
+      <ul className="space-y-3">
+        {latest.map((entry, i) => (
+          <Signature key={`${entry.created_at}-${i}`} entry={entry} />
+        ))}
+      </ul>
+      {older.length > 0 && (
+        <div className="mt-3 rounded-xl border border-line bg-surface">
+          <button
+            type="button"
+            aria-expanded={expanded}
+            onClick={() => setExpanded((open) => !open)}
+            className="flex w-full cursor-pointer items-center justify-between gap-3 px-5 py-3 text-left text-sm font-semibold"
+          >
+            <span>Expand all</span>
+            <span aria-hidden className={`text-muted transition ${expanded ? "rotate-180" : ""}`}>
+              ▾
+            </span>
+          </button>
+          {expanded && (
+            <ul className="space-y-3 border-t border-line px-5 py-4">
+              {older.map((entry, i) => (
+                <Signature key={`${entry.created_at}-${i}`} entry={entry} />
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
 /**
  * The guestbook UI. Talks to your own /api/guestbook routes, which talk to
  * your own Supabase table (see supabase/guestbook.sql). Until your env vars
@@ -93,17 +146,7 @@ export function Guestbook() {
       )}
 
       {entries && entries.length > 0 && (
-        <ul className="mt-5 space-y-3">
-          {entries.map((entry, i) => (
-            <li key={`${entry.created_at}-${i}`} className="rounded-xl border border-line p-4">
-              <p className="text-sm">{entry.message}</p>
-              <p className="mt-1 text-xs text-muted">
-                — {entry.name}
-                {entry.created_at && `, ${new Date(entry.created_at).toLocaleDateString()}`}
-              </p>
-            </li>
-          ))}
-        </ul>
+        <GuestbookList entries={entries} />
       )}
     </div>
   );
