@@ -1,3 +1,5 @@
+import { HistoryChart } from "@/components/capstone/HistoryChart";
+import { RecipeDag } from "@/components/capstone/RecipeDag";
 import { OutcomeChart } from "@/components/capstone/OutcomeChart";
 import { loadLatest } from "@/lib/capstone-store";
 import { simulateAll } from "@/lib/capstone-simulate";
@@ -51,6 +53,8 @@ export default async function CapstonePage() {
         atLeast={latest.probe.limit.atLeast}
         unit={String(latest.probe.scenario.params.unit ?? "")}
       />
+      <HistoryChart history={latest.probe.history} />
+      <RecipeDag nodes={latest.probe.dag.nodes} edges={latest.probe.dag.edges} />
     </main>
   );
 }
