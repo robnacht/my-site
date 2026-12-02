@@ -85,7 +85,7 @@ export default async function SimulatorPage() {
           recommended={Number(answer.recommendedFraction)}
         />
         <p className="mt-6">
-          Using higher stakes mean that the investor will experience increased gains or losses, which compound year over year. Since a few investors experience extreme
+          Using higher stakes means that the investor will experience increased gains or losses, which compound year over year. Since a few investors experience extreme
           gains year over year, they bring up the average of all investors, making the mean look strong. In reality the majority of investors finish with less money, after
           using increased stakes.
         </p>
@@ -100,7 +100,7 @@ export default async function SimulatorPage() {
           className="mx-auto mt-3 mb-6 block w-full max-w-xl rounded-lg border border-line bg-white p-3"
         />
         <p className="mt-6">
-          Each coin flip is randomized, while stakes are chosen by the investor. Each listed stake is then simulated thousands of times to find which stakes leaves the
+          Each coin flip is randomized, while stakes are chosen by the investor. Each listed stake is then simulated thousands of times to find which stake leaves the
           average investor with the most money.
         </p>
       </section>

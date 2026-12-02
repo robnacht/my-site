@@ -98,7 +98,7 @@ export default async function CausalityPage() {
           yLabel={String(ctx.yLabel)}
         />
         <p className="mt-6 max-w-prose text-muted">
-          The top row compares the two groups across all the dataset. The rows below compare the corresponding groups
+          The top row compares the two groups across the whole dataset. The rows below compare the corresponding groups
           within each level of the third variable. We can recall the story about &ldquo;Doc Dreamy &amp; Doc Duck&rdquo; when analyzing the third variable
           to conclude which row to trust. If the third variable acts as a mediator or collider (came before and steered the other variables),
           lower rows will be more reliable.
@@ -115,7 +115,7 @@ export default async function CausalityPage() {
         />
         <p className="mt-6 max-w-prose text-muted">
           This image shows the result of the audit. X is the variable that you can change, Y is the outcome, and Z represents the third
-          variable. Causal relationships have an arrow connecting X to Y (either straight or through Z), and non causal relationships miss this
+          variable. Causal relationships have an arrow connecting X to Y (either straight or through Z), and non-causal relationships miss this
           X to Y connection.
         </p>
         <p className="mt-3 max-w-prose text-muted">

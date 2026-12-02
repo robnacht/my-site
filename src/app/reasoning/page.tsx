@@ -75,8 +75,8 @@ export default async function ReasoningPage() {
             </p>
             {/* TODO(yours): rewrite this explanation so it sounds like you (Station 2.1). */}
             <p className="mt-2 max-w-prose text-sm text-muted">
-              The service, which focuses soley on argument shape, makes its decision based off of the central rule that follows 
-              if-than reasonoing. If the first part of the statement is true, the second part must also be true. This applies for
+              The service, which focuses solely on argument shape, makes its decision based on the central rule that follows 
+              if-then reasoning. If the first part of the statement is true, the second part must also be true. This applies for
               the second part of the statement being false, proving the first part is false as well. Any other case proves nothing
               regardless of the story.
             </p>
@@ -107,7 +107,7 @@ export default async function ReasoningPage() {
               </strong>
             </p>
             <p className="mt-3">
-              This shows the latest plausibilty problem's updated chances that a flagged case is real.
+              This shows the latest plausibility problem's updated chances that a flagged case is real.
             </p>
           </div>
         ) : (
