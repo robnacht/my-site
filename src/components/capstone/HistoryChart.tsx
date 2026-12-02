@@ -1,22 +1,27 @@
 import type { Row } from "@/lib/capstone-helpers";
 
 /**
- * One dot per history row. Columns are channel and spend, so low and high
- * weeks for each channel sit side by side. The vertical position is that
- * week's revenue.
+ * One dot per history row. Low and high spend share the same columns, and
+ * color shows the channel. The vertical position is that week's revenue.
  */
 
 const VB_W = 680;
-const VB_H = 340;
+const VB_H = 320;
 const PAD_L = 64;
 const PAD_R = 20;
-const PAD_T = 36;
+const PAD_T = 16;
 const PAD_B = 32;
 const PLOT_W = VB_W - PAD_L - PAD_R;
 const PLOT_H = VB_H - PAD_T - PAD_B;
 
+const FILLS = ["var(--accent)", "#c47a2c", "#155e8f", "#6b3a6b"];
+
 function formatTick(n: number): string {
   return Math.round(n).toLocaleString("en-US");
+}
+
+function labelFor(channel: string): string {
+  return channel.charAt(0).toUpperCase() + channel.slice(1);
 }
 
 export function HistoryChart({ history }: { history: Row[] }) {
@@ -32,15 +37,10 @@ export function HistoryChart({ history }: { history: Row[] }) {
     if (!channels.includes(row.channel)) channels.push(row.channel);
     if (!spends.includes(row.spend)) spends.push(row.spend);
   }
-  const spendOrder = [...spends].sort((a, b) => {
+  const groups = [...spends].sort((a, b) => {
     const rank = (spend: string) => (spend === "low" ? 0 : spend === "high" ? 1 : 2);
     return rank(a) - rank(b) || a.localeCompare(b);
   });
-  const groups = channels.flatMap((channel) =>
-    spendOrder
-      .filter((spend) => rows.some((row) => row.channel === channel && row.spend === spend))
-      .map((spend) => ({ channel, spend }))
-  );
 
   let lo = rows[0]?.revenue ?? 0;
   let hi = lo;
@@ -57,7 +57,6 @@ export function HistoryChart({ history }: { history: Row[] }) {
   const step = 2_000;
   const ticks: number[] = [];
   for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) ticks.push(v);
-  const fills = ["var(--accent)", "var(--ink)"];
 
   return (
     <figure
@@ -65,14 +64,25 @@ export function HistoryChart({ history }: { history: Row[] }) {
       data-points={history.length}
       className="mt-8 rounded-lg border border-line bg-surface p-4"
     >
-      <h2 className="mb-3 text-center font-heading text-xl font-bold">Weekly Revenue - Search vs. Email (all-runs)</h2>
+      <ul className="mb-2 flex flex-wrap justify-center gap-x-6 gap-y-1 text-sm font-medium text-ink">
+        {channels.map((channel, index) => (
+          <li key={channel} className="flex items-center gap-2">
+            <span
+              className="inline-block h-3 w-3 rounded-full"
+              style={{ background: FILLS[index] ?? "var(--accent)" }}
+              aria-hidden="true"
+            />
+            {labelFor(channel)}
+          </li>
+        ))}
+      </ul>
       <svg
         viewBox={`0 0 ${VB_W} ${VB_H}`}
         className="h-auto w-full"
         role="img"
-        aria-label={`Past weeks of revenue by channel and spend. ${history.length} weeks.`}
+        aria-label={`History chart. ${history.length} weeks. Color shows ${channels.map(labelFor).join(" and ")}.`}
       >
-        <title>{`Past weeks of revenue by channel and spend. ${history.length} weeks.`}</title>
+        <title>{`History chart. ${history.length} weeks.`}</title>
         <text
           x={14}
           y={PAD_T + PLOT_H / 2}
@@ -99,37 +109,29 @@ export function HistoryChart({ history }: { history: Row[] }) {
           </g>
         ))}
 
-        {channels.map((channel) => {
-          const indexes = groups.flatMap((group, index) => (group.channel === channel ? [index] : []));
-          const x = (xOf(indexes[0]) + xOf(indexes[indexes.length - 1])) / 2;
-          return (
-            <text key={channel} x={x} y={16} fill="var(--ink)" fontSize="14" fontWeight="600" textAnchor="middle">
-              {channel}
+        {groups.map((spend, index) => (
+          <g key={spend}>
+            <text x={xOf(index)} y={PAD_T + PLOT_H + 18} fill="var(--muted)" fontSize="12" textAnchor="middle">
+              {spend}
             </text>
-          );
-        })}
-
-        {groups.map((group, index) => {
-          const members = rows.filter((row) => row.channel === group.channel && row.spend === group.spend);
-          const fill = fills[channels.indexOf(group.channel)] ?? "var(--accent)";
-          return (
-            <g key={`${group.channel}-${group.spend}`}>
-              <text x={xOf(index)} y={PAD_T + PLOT_H + 18} fill="var(--muted)" fontSize="12" textAnchor="middle">
-                {group.spend}
-              </text>
-              {members.map((row, i) => (
+            {channels.map((channel, channelIndex) => {
+              const members = rows.filter((row) => row.channel === channel && row.spend === spend);
+              const fill = FILLS[channelIndex] ?? "var(--accent)";
+              const side = (channelIndex - (channels.length - 1) / 2) * 12;
+              return members.map((row, i) => (
                 <circle
-                  key={i}
-                  cx={xOf(index) + ((i % 3) - 1) * 5}
+                  key={`${channel}-${i}`}
+                  cx={xOf(index) + side + ((i % 3) - 1) * 4}
                   cy={yOf(row.revenue)}
                   r={4.5}
                   fill={fill}
-                  fillOpacity={group.channel === channels[0] ? 0.9 : 0.45}
+                  stroke="var(--surface)"
+                  strokeWidth="1"
                 />
-              ))}
-            </g>
-          );
-        })}
+              ));
+            })}
+          </g>
+        ))}
       </svg>
     </figure>
   );
