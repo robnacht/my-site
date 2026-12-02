@@ -100,7 +100,7 @@ export default async function CapstonePage() {
       <section className="mt-10">
         <h2 className="font-heading text-2xl font-bold">Recommendation</h2>
         <Sentence capstone="recommendation">Spend the extra money on search. A typical quarter brings in $4,089 on average. 
-        Additionally, search only fails to pay for itself 4 times in 100, which satisfies the team's limit of 1 time in 10.</Sentence>
+        Additionally, search only fails to pay for itself 4 times in 100, which satisfies the team's limit of 10 times in 100.</Sentence>
         <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3">
           <div>
             <dt className="text-sm text-muted">Option</dt>

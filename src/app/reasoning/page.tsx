@@ -42,7 +42,7 @@ export default async function ReasoningPage() {
   return (
     <main className="mx-auto max-w-3xl px-6 py-14">
       <p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent underline">
-        Lane 2 · live decision service
+        Lane 2 · Live Decision Service
       </p>
       <h1 className="mt-3 text-4xl font-bold underline">My Reasoning &amp; Uncertainty Service</h1>
       <p className="mt-4 max-w-prose text-muted">
@@ -53,7 +53,7 @@ export default async function ReasoningPage() {
 
       {/* ── Latest syllogism audit ─────────────────────────────────────── */}
       <section className="mt-12">
-        <h2 className="text-2xl font-bold">Latest syllogism audit</h2>
+        <h2 className="text-2xl font-bold">Latest Syllogism Audit</h2>
         {syllogism ? (
           <div className="mt-3 max-w-prose">
             <p className="text-muted">
@@ -82,13 +82,13 @@ export default async function ReasoningPage() {
             </p>
           </div>
         ) : (
-          <p className="mt-3 text-muted">No syllogism probe yet.</p>
+          <p className="mt-3 text-muted">No Syllogism Probe Yet.</p>
         )}
       </section>
 
       {/* ── Latest plausibility update ─────────────────────────────────── */}
       <section className="mt-12">
-        <h2 className="text-2xl font-bold">Latest plausibility update</h2>
+        <h2 className="text-2xl font-bold">Latest Plausibility Update</h2>
         {plausibility ? (
           <div className="mt-3">
             <p className="text-xs font-semibold uppercase tracking-widest text-muted">
@@ -117,7 +117,7 @@ export default async function ReasoningPage() {
 
       {/* ── Latest Bernoulli read ──────────────────────────────────────── */}
       <section className="mt-12">
-        <h2 className="text-2xl font-bold">Latest Bernoulli read: four views</h2>
+        <h2 className="text-2xl font-bold">Latest Bernoulli Read: Four Views</h2>
         {bernoulli ? (
           <div className="mt-3">
             <p className="text-xs font-semibold uppercase tracking-widest text-muted">
@@ -144,7 +144,7 @@ export default async function ReasoningPage() {
             </p> 
           </div>
         ) : (
-          <p className="mt-3 text-muted">No Bernoulli probe yet.</p>
+          <p className="mt-3 text-muted">No Bernoulli Probe Yet.</p>
         )}
       </section>
     </main>
