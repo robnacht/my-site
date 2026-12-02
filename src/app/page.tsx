@@ -46,12 +46,12 @@ export default function HomePage() {
           <span className="absolute right-0 bottom-[-12%] h-[78%] w-12 origin-bottom rotate-[52deg] bg-[#a8c4a0]/60" />
         </div>
         <div className="relative z-10">
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent">
+          <h1 className="text-5xl font-bold">
+            <Link href="/about">{profile.displayName}</Link>
+          </h1>
+          <p className="mt-3 text-sm font-semibold uppercase tracking-[0.2em] text-accent">
             {profile.tagline}
           </p>
-          <h1 className="mt-3 text-5xl font-bold">
-            <Link href="/">{profile.displayName}</Link>
-          </h1>
           <p className="mt-5 text-lg text-ink">{profile.bio}</p>
         </div>
       </div>
