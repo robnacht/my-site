@@ -1,13 +1,78 @@
+import type { ReactNode } from "react";
 import { HistoryChart } from "@/components/capstone/HistoryChart";
 import { RecipeDag } from "@/components/capstone/RecipeDag";
 import { OutcomeChart } from "@/components/capstone/OutcomeChart";
 import { loadLatest } from "@/lib/capstone-store";
 import { simulateAll } from "@/lib/capstone-simulate";
+import type { Outcome } from "@/lib/capstone-helpers";
 
 export const metadata = { title: "Capstone" };
 
 // Fresh on every request, so the report matches the latest saved answer.
 export const dynamic = "force-dynamic";
+
+function Sentence({ children, capstone }: { children: ReactNode; capstone?: string }) {
+  return (
+    <p
+      data-capstone={capstone}
+      className="mt-3 rounded-md border border-dashed border-line bg-surface px-3 py-2 text-muted"
+    >
+      {children}
+    </p>
+  );
+}
+
+function Stat({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div>
+      <dt className="text-sm text-muted">{label}</dt>
+      <dd className="font-medium tabular-nums text-ink">{children}</dd>
+    </div>
+  );
+}
+
+function money(n: number): string {
+  const rounded = Math.round(n);
+  const body = Math.abs(rounded).toLocaleString("en-US");
+  return rounded < 0 ? `-$${body}` : `$${body}`;
+}
+
+function in100(share: number): string {
+  return `${Math.round(share * 100)} in 100`;
+}
+
+function savedAt(iso: string): string {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return iso;
+  return new Intl.DateTimeFormat("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+    timeZone: "UTC",
+    timeZoneName: "short",
+  }).format(date);
+}
+
+function OutcomeNumbers({ outcome }: { outcome: Outcome }) {
+  const rows = [
+    ["Typical", money(outcome.typical)],
+    ["Low", money(outcome.low)],
+    ["High", money(outcome.high)],
+    ["Falls short", in100(outcome.chanceShort)],
+  ] as const;
+  return (
+    <dl className="mt-3 space-y-1 text-sm">
+      {rows.map(([label, value]) => (
+        <div key={label} className="flex items-baseline justify-between gap-3">
+          <dt className="text-muted">{label}</dt>
+          <dd className="font-medium whitespace-nowrap tabular-nums text-ink">{value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
 
 export default async function CapstonePage() {
   const latest = await loadLatest();
@@ -16,45 +81,159 @@ export default async function CapstonePage() {
   if (!latest || !results) {
     return (
       <main className="mx-auto max-w-3xl px-6 py-14">
-        <p className="text-muted">No saved decision yet.</p>
+        <h1 className="font-heading text-4xl font-bold">Capstone</h1>
+        <Sentence>[Sentence: no saved decision yet.]</Sentence>
       </main>
     );
   }
 
-  const chosen = latest.answer.outcomes[latest.answer.action];
-  const typical = Math.round(chosen.typical).toLocaleString("en-US");
-  const shortIn100 = Math.round(chosen.chanceShort * 100);
+  const { probe, answer } = latest;
+  const chosen = answer.outcomes[answer.action];
+  const params = probe.scenario.params;
+  const other = probe.candidates.find((candidate) => candidate.id !== answer.action);
 
   return (
     <main className="mx-auto max-w-3xl px-6 py-14">
-      <dl className="mb-6 flex flex-wrap justify-center gap-x-8 gap-y-1 text-sm text-muted">
-        <div>
-          <dt className="inline">Option </dt>
-          <dd className="inline font-medium text-ink" data-capstone="action">
-            {latest.answer.action}
-          </dd>
+      <p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent">Lane 5</p>
+      <h1 className="mt-3 font-heading text-4xl font-bold">Capstone</h1>
+
+      <section className="mt-10">
+        <h2 className="font-heading text-2xl font-bold">Recommendation</h2>
+        <Sentence capstone="recommendation">[Sentence: recommendation.]</Sentence>
+        <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3">
+          <div>
+            <dt className="text-sm text-muted">Option</dt>
+            <dd className="font-medium text-ink" data-capstone="action">
+              {answer.action}
+            </dd>
+          </div>
+          <div>
+            <dt className="text-sm text-muted">Label</dt>
+            <dd className="font-medium text-ink">
+              {probe.candidates.find((candidate) => candidate.id === answer.action)?.label}
+            </dd>
+          </div>
+          <div>
+            <dt className="text-sm text-muted">Reader</dt>
+            <dd className="font-medium text-ink">{String(params.reader ?? "")}</dd>
+          </div>
+          <div>
+            <dt className="text-sm text-muted">Unit</dt>
+            <dd className="font-medium text-ink">{String(params.unit ?? "")}</dd>
+          </div>
+          {chosen && (
+            <>
+              <div>
+                <dt className="text-sm text-muted">Typical result</dt>
+                <dd className="font-medium tabular-nums text-ink" data-capstone="typical-result">
+                  {money(chosen.typical)}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-sm text-muted">Low</dt>
+                <dd className="font-medium tabular-nums text-ink">{money(chosen.low)}</dd>
+              </div>
+              <div>
+                <dt className="text-sm text-muted">High</dt>
+                <dd className="font-medium tabular-nums text-ink">{money(chosen.high)}</dd>
+              </div>
+              <div>
+                <dt className="text-sm text-muted">Falls short</dt>
+                <dd className="font-medium tabular-nums text-ink" data-capstone="chance-short">
+                  {in100(chosen.chanceShort)}
+                </dd>
+              </div>
+            </>
+          )}
+        </dl>
+      </section>
+
+      <section className="mt-10">
+        <h2 className="font-heading text-2xl font-bold">Both channels</h2>
+        <Sentence>[Sentence: both channels.]</Sentence>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          {probe.candidates.map((candidate) => {
+            const outcome = answer.outcomes[candidate.id];
+            if (!outcome) return null;
+            return (
+              <article key={candidate.id} className="rounded-lg border border-line bg-surface p-4">
+                <h3 className="font-heading text-lg font-bold">{candidate.label}</h3>
+                <p className="text-sm text-muted">{candidate.id}</p>
+                <OutcomeNumbers outcome={outcome} />
+              </article>
+            );
+          })}
         </div>
-        <div>
-          <dt className="inline">Typical result </dt>
-          <dd className="inline font-medium tabular-nums text-ink" data-capstone="typical-result">
-            ${typical}
-          </dd>
+        <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3">
+          <Stat label="Choice ahead">{in100(answer.chanceActionBeatsOther)}</Stat>
+          <Stat label="Other option">{other?.label ?? ""}</Stat>
+          <Stat label="Short limit">{money(probe.limit.atLeast)}</Stat>
+          <Stat label="Allowed short">{in100(probe.limit.maxChance)}</Stat>
+        </dl>
+      </section>
+
+      <section className="mt-10">
+        <h2 className="font-heading text-2xl font-bold">Simulated quarters</h2>
+        <Sentence>[Sentence: simulated quarters.]</Sentence>
+        <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3">
+          <Stat label="Runs">{Number(params.runs).toLocaleString("en-US")}</Stat>
+          <Stat label="Period">{`${params.periodLength} ${params.periodUnit}`}</Stat>
+          <Stat label="Period name">{String(params.periodName ?? "")}</Stat>
+        </dl>
+        <div className="mt-4">
+          <OutcomeChart
+            candidates={probe.candidates}
+            results={results}
+            atLeast={probe.limit.atLeast}
+            unit={String(params.unit ?? "")}
+          />
         </div>
-        <div>
-          <dt className="inline">Falls short </dt>
-          <dd className="inline font-medium tabular-nums text-ink" data-capstone="chance-short">
-            {shortIn100} in 100
-          </dd>
-        </div>
-      </dl>
-      <OutcomeChart
-        candidates={latest.probe.candidates}
-        results={results}
-        atLeast={latest.probe.limit.atLeast}
-        unit={String(latest.probe.scenario.params.unit ?? "")}
-      />
-      <HistoryChart history={latest.probe.history} />
-      <RecipeDag nodes={latest.probe.dag.nodes} edges={latest.probe.dag.edges} />
+      </section>
+
+      <section className="mt-10">
+        <h2 className="font-heading text-2xl font-bold">Past weeks</h2>
+        <Sentence>[Sentence: past weeks.]</Sentence>
+        <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3">
+          <Stat label="Extra budget">{money(Number(params.extraBudget))}</Stat>
+          <Stat label="Weeks">{Number(params.periodLength)}</Stat>
+          <Stat label="Rows">{probe.history.length}</Stat>
+          <div className="col-span-2 sm:col-span-3">
+            <dt className="text-sm text-muted">Saved</dt>
+            <dd className="font-medium text-ink">{savedAt(latest.updated_at)}</dd>
+          </div>
+        </dl>
+        <HistoryChart history={probe.history} />
+      </section>
+
+      <section className="mt-10">
+        <h2 className="font-heading text-2xl font-bold">Recipe</h2>
+        <Sentence>[Sentence: recipe.]</Sentence>
+        <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3">
+          <Stat label="Nodes">{probe.dag.nodes.length}</Stat>
+          <Stat label="Edges">{probe.dag.edges.length}</Stat>
+          <Stat label="Quarter spend">{money(Number(params.periodLength) * Number(params.extraBudget))}</Stat>
+        </dl>
+        <RecipeDag
+          nodes={probe.dag.nodes}
+          edges={probe.dag.edges}
+          periodLength={Number(params.periodLength)}
+          extraBudget={Number(params.extraBudget)}
+        />
+      </section>
+
+      <section className="mt-10" data-capstone="uncertainty">
+        <h2 className="font-heading text-2xl font-bold">How sure</h2>
+        <Sentence>[Sentence: how sure.]</Sentence>
+        {chosen && (
+          <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3">
+            <Stat label="Choice ahead">{in100(answer.chanceActionBeatsOther)}</Stat>
+            <Stat label="Low">{money(chosen.low)}</Stat>
+            <Stat label="High">{money(chosen.high)}</Stat>
+            <Stat label="Falls short">{in100(chosen.chanceShort)}</Stat>
+            <Stat label="Runs">{Number(params.runs).toLocaleString("en-US")}</Stat>
+          </dl>
+        )}
+      </section>
     </main>
   );
 }

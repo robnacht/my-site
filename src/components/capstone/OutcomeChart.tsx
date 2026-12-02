@@ -5,7 +5,6 @@
  */
 
 const BIN_COUNT = 40;
-const Y_SCALE = 2000;
 const VB_W = 698;
 const VB_H = 466;
 const PAD_L = 70;
@@ -50,6 +49,15 @@ function formatTick(n: number): string {
   return Math.round(n).toLocaleString("en-US");
 }
 
+/** Round a bin count up to a readable top label, and scale the bars to it. */
+function axisTop(count: number): number {
+  if (count <= 1) return 1;
+  const pow = 10 ** Math.floor(Math.log10(count));
+  const scaled = count / pow;
+  const step = scaled <= 1 ? 1 : scaled <= 2 ? 2 : scaled <= 5 ? 5 : 10;
+  return step * pow;
+}
+
 export function OutcomeChart({
   candidates,
   results,
@@ -66,7 +74,7 @@ export function OutcomeChart({
   const span = hi - lo || 1;
   const xOf = (dollars: number) => PAD_L + ((dollars - lo) / span) * PLOT_W;
   const counts = series.map((values) => binCounts(values, lo, hi));
-  const yMax = Math.max(1, ...counts.flat());
+  const yTop = axisTop(Math.max(1, ...counts.flat()));
   const firstPlotY = PAD_T + NAME_H;
   const secondPlotY = firstPlotY + PLOT_H + GAP + NAME_H;
   const plots = [firstPlotY, secondPlotY];
@@ -81,14 +89,13 @@ export function OutcomeChart({
 
   return (
     <figure data-capstone="outcome-chart" className="overflow-x-auto rounded-lg border border-line bg-surface p-4">
-      <h2 className="mb-3 text-center font-heading text-xl font-bold">Expected Revenue Gain - Search vs. Email</h2>
       <svg
         viewBox={`0 0 ${VB_W} ${VB_H}`}
         className="h-auto w-full"
         role="img"
-        aria-label={`Expected Revenue Gain - Search vs. Email. Vertical line at ${limitLabel}.`}
+        aria-label={`Outcome chart. Vertical line at ${limitLabel}.`}
       >
-        <title>{`Expected Revenue Gain - Search vs. Email. Vertical line at ${limitLabel}.`}</title>
+        <title>{`Outcome chart. Vertical line at ${limitLabel}.`}</title>
         <text
           x={16}
           y={(firstPlotY + axisY) / 2}
@@ -113,13 +120,13 @@ export function OutcomeChart({
               stroke="var(--line)"
             />
             <text x={PAD_L - 8} y={plotY + 10} fill="var(--muted)" fontSize="11" textAnchor="end">
-              {Y_SCALE.toLocaleString("en-US")}
+              {yTop.toLocaleString("en-US")}
             </text>
             <text x={PAD_L - 8} y={plotY + PLOT_H} fill="var(--muted)" fontSize="11" textAnchor="end">
               0
             </text>
             {counts[s]?.map((count, i) => {
-              const h = (count / yMax) * (PLOT_H - 2);
+              const h = (count / yTop) * (PLOT_H - 2);
               return (
                 <rect
                   key={i}
