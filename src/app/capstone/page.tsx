@@ -100,7 +100,7 @@ export default async function CapstonePage() {
       <section className="mt-10">
         <h2 className="font-heading text-2xl font-bold">Recommendation</h2>
         <Sentence capstone="recommendation">Spend the extra money on search. A typical quarter brings in $4,089 on average. 
-          Additonally, search only fails to pay for itself 4 times in 100, which satisfies the team's limit of 1 time in 10.</Sentence>
+        Additionally, search only fails to pay for itself 4 times in 100, which satisfies the team's limit of 1 time in 10.</Sentence>
         <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3">
           <div>
             <dt className="text-sm text-muted">Option</dt>
@@ -226,7 +226,10 @@ export default async function CapstonePage() {
 
       <section className="mt-10" data-capstone="uncertainty">
         <h2 className="font-heading text-2xl font-bold">How Sure</h2>
-        <Sentence>
+        <Sentence> Search's 90% range for net gain ranged from $185 to $7,969, white emails was -#3,738 to $15,108 net gain.
+          Within the same quarter, search outperforms email in 40 out of 100 times. Search has an average of $807.50 from the 
+          four 'high-spend' weeks. Including another quarter of high spend weeks would change the average, and potentially move 
+          the extra budget elsewhere, just running the simulation more would not affect results.
           
           </Sentence>
         {chosen && (
@@ -242,10 +245,11 @@ export default async function CapstonePage() {
 
       <section className="mt-10" data-capstone="uncertainty">
       <h2 className="font-heading text-2xl font-bold">What Would Change the Recommendation?</h2>
-      <Sentence>
-
-
-      </Sentence>
+      <Sentence>The recommendation is based on the teams set floor of $0. If the team moved the floor lower, and accepted some
+        losing quarters, email's may be considered good enough since it averages higher net gains than search. Another instance
+        the recommendation may change is if additional quarters of high spend weeks were included within the data. If that data 
+        proves that emails quarters are steadier and lose money in less than 10 out of 100 quarters, the recommendation would change
+        to email. </Sentence>
     </section>
     </main>
   );
