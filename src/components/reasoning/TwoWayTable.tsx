@@ -18,7 +18,7 @@ export function TwoWayTable({
   const head = "border border-line bg-surface px-3 py-2 text-left font-semibold";
 
   return (
-    <figure className="mt-4">
+    <figure className="mt-4 mb-6">
       <table className="w-full border-collapse text-sm">
         <thead>
           <tr>

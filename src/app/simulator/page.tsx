@@ -84,9 +84,11 @@ export default async function SimulatorPage() {
           buyIn={Number(problem.buyIn)}
           recommended={Number(answer.recommendedFraction)}
         />
-        Using higher stakes mean that the investor will experience increased gains or losses, which compound year over year. Since a few investors experience extreme
-        gains year over year, they bring up the average of all investors, making the mean look strong. In reality the majority of investors finish with less money, after
-        using increased stakes.
+        <p className="mt-6">
+          Using higher stakes mean that the investor will experience increased gains or losses, which compound year over year. Since a few investors experience extreme
+          gains year over year, they bring up the average of all investors, making the mean look strong. In reality the majority of investors finish with less money, after
+          using increased stakes.
+        </p>
       </section> 
 
       <section className="mt-10">
@@ -95,10 +97,12 @@ export default async function SimulatorPage() {
           data-simulator="dag"
           src="/images/dag.png"
           alt="DAG of the investment game: initial wealth and the stake fraction (a decision) feed wealth after each year, which also depends on that year's coin flip."
-          className="mt-3 w-full max-w-xl rounded-lg border border-line bg-white p-3"
+          className="mx-auto mt-3 mb-6 block w-full max-w-xl rounded-lg border border-line bg-white p-3"
         />
-        Each coin flip is randomized, while stakes are chosen by the investor. Each listed stake is then simulated thousands of times to find which stakes leaves the 
-        average investor with the most money.
+        <p className="mt-6">
+          Each coin flip is randomized, while stakes are chosen by the investor. Each listed stake is then simulated thousands of times to find which stakes leaves the
+          average investor with the most money.
+        </p>
       </section>
     </main>
   );

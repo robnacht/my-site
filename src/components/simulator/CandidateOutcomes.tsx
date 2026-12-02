@@ -28,7 +28,7 @@ export function CandidateOutcomes({
   const money = (v: number) => `$${Math.round(v).toLocaleString("en-US")}`;
 
   return (
-    <figure className="mt-4 rounded-lg border border-line bg-surface p-4">
+    <figure className="mt-4 mb-6 rounded-lg border border-line bg-surface p-4">
       <div className="space-y-5">
         {candidates.map((c) => {
           const best = Math.abs(c.fraction - recommended) < 1e-9;

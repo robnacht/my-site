@@ -95,7 +95,7 @@ export function OutcomeChart({
   const legendY = plotY + 8;
 
   return (
-    <figure data-capstone="outcome-chart" className="overflow-x-auto rounded-lg border border-line bg-surface p-4">
+    <figure data-capstone="outcome-chart" className="mb-6 overflow-x-auto rounded-lg border border-line bg-surface p-4">
       <svg
         viewBox={`0 0 ${VB_W} ${VB_H}`}
         className="h-auto w-full"

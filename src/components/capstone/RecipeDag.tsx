@@ -113,7 +113,7 @@ export function RecipeDag({
     <figure
       data-capstone="dag"
       data-nodes={nodes.length}
-      className="mt-8 rounded-lg border border-line bg-surface p-4"
+      className="mt-8 mb-6 rounded-lg border border-line bg-surface p-4"
     >
       <svg
         viewBox={`0 0 ${vbW} ${vbH}`}
@@ -185,7 +185,7 @@ export function RecipeDag({
           );
         })}
       </svg>
-      <ol className="mt-4 list-decimal space-y-4 pl-5 text-sm">
+      <ol className="mt-6 list-decimal space-y-4 pl-5 text-sm">
         {boxes.map((box) => {
           const node = nodesById.get(box.id);
           if (!node) return null;

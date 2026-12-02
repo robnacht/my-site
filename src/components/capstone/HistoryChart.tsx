@@ -67,7 +67,7 @@ export function HistoryChart({ history }: { history: Row[] }) {
     <figure
       data-capstone="all-data-chart"
       data-points={history.length}
-      className="mt-8 rounded-lg border border-line bg-surface p-4"
+      className="mt-8 mb-6 rounded-lg border border-line bg-surface p-4"
     >
       <svg
         viewBox={`0 0 ${VB_W} ${VB_H}`}

@@ -13,7 +13,7 @@ export function BernoulliFourViews({
   const label = "text-xs font-semibold uppercase tracking-widest text-muted";
 
   return (
-    <div className="mt-4 grid gap-4 sm:grid-cols-2">
+    <div className="mt-4 mb-6 grid gap-4 sm:grid-cols-2">
       {/* View 1: the table */}
       <div className={box}>
         <p className={label}>Table view</p>
@@ -89,7 +89,7 @@ export function BernoulliFourViews({
             X
           </text>
         </svg>
-        <p className="text-center text-sm text-muted">
+        <p className="mt-3 text-center text-sm text-muted">
           One uncertain quantity, one node. In Lane 3, nodes get parents.
         </p>
       </div>

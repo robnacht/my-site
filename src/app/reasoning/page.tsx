@@ -100,13 +100,15 @@ export default async function ReasoningPage() {
               hitRate={Number(plausibility.problem.hitRate)}
               falseAlarmRate={Number(plausibility.problem.falseAlarmRate)}
             />
-            <p className="mt-3 text-lg">
+            <p className="mt-6 text-lg">
               Posterior:{" "}
               <strong data-reasoning="posterior" className="text-accent">
                 {Number(plausibility.answer.posterior).toFixed(3)}
               </strong>
             </p>
-            This shows the latest plausibilty problem's updated chances that a flagged case is real.
+            <p className="mt-3">
+              This shows the latest plausibilty problem's updated chances that a flagged case is real.
+            </p>
           </div>
         ) : (
           <p className="mt-3 text-muted">No plausibility probe yet.</p>
@@ -127,7 +129,7 @@ export default async function ReasoningPage() {
               onSuccess={Number(bernoulli.problem.payoffs?.onSuccess)}
               onFailure={Number(bernoulli.problem.payoffs?.onFailure)}
             />
-            <p className="mt-4 text-lg">
+            <p className="mt-6 text-lg">
               Expected payoff:{" "}
               <strong data-reasoning="expected-value" className="text-accent">
                 {Number(bernoulli.answer.expectedValue).toFixed(2)}
@@ -137,7 +139,9 @@ export default async function ReasoningPage() {
                 {Number(bernoulli.answer.probabilityStatement).toFixed(2)}
               </span>
             </p>
-            This shows expected payoff, which is the average taken off of many plays that tracks success and failure. 
+            <p className="mt-3">
+              This shows expected payoff, which is the average taken off of many plays that tracks success and failure.
+            </p> 
           </div>
         ) : (
           <p className="mt-3 text-muted">No Bernoulli probe yet.</p>

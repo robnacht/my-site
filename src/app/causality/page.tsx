@@ -91,7 +91,7 @@ export default async function CausalityPage() {
           x1={String(ctx.x1)}
           yLabel={String(ctx.yLabel)}
         />
-        <p className="mt-3 max-w-prose text-muted">
+        <p className="mt-6 max-w-prose text-muted">
           The top row compares the two groups across all the dataset. The rows below compare the corresponding groups
           within each level of the third variable. We can recall the story about &ldquo;Doc Dreamy &amp; Doc Duck&rdquo; when analyzing the third variable
           to conclude which row to trust. If the third variable acts as a mediator or collider (came before and steered the other variables),
@@ -105,9 +105,9 @@ export default async function CausalityPage() {
           data-causality="dag"
           src={`/images/causality/${structure}.png`}
           alt={`DAG of ${STRUCTURE_NAMES[structure] ?? structure}: X is ${ctx.xLabel}, Z is ${ctx.zLabel}, Y is ${ctx.yLabel}.`}
-          className="mt-3 w-full max-w-md rounded-lg border border-line bg-white p-3"
+          className="mt-3 mb-6 w-full max-w-md rounded-lg border border-line bg-white p-3"
         />
-        <p className="mt-3 max-w-prose text-muted">
+        <p className="mt-6 max-w-prose text-muted">
           This image shows the result of the audit. X is the variable that you can change, Y is the outcome, and Z represents the third
           variable. Causal relationships have an arrow connecting X to Y (either straight or through Z), and non causal relationships miss this
           X to Y connection.
