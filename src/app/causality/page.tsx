@@ -32,16 +32,20 @@ export default async function CausalityPage() {
   const { probe, answer, summary } = latest;
   const ctx = probe.context;
   const structure = String(answer.structure);
+  const outcome = String(ctx.yLabel).replace(/\s*\(\$\)/g, "");
 
   return (
     <main className="mx-auto max-w-3xl px-6 py-14">
       <p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent underline">
         Lane 4 · Live Causality Audit
       </p>
-      <h1 className="mt-3 text-4xl font-bold underline">
+      <h1
+        className="mt-3 text-4xl font-bold capitalize underline"
+        style={{ lineHeight: 1.45 }}
+      >
         {answer.causal
-          ? `Changing ${ctx.xLabel} would change ${ctx.yLabel}`
-          : `Changing ${ctx.xLabel} would not change ${ctx.yLabel}`}
+          ? `Changing ${ctx.xLabel} would change ${outcome}`
+          : `Changing ${ctx.xLabel} would not change ${outcome}`}
       </h1>
       <p className="mt-4 max-w-prose text-muted">
         The auditor looks at the dataset and story, evaluates if there is any causal relationship
