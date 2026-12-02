@@ -33,7 +33,8 @@ export default async function CausalityPage() {
   const ctx = probe.context;
   const structure = String(answer.structure);
   const outcome = String(ctx.yLabel).replace(/\s*\(\$\)/g, "");
-  const choice = String(ctx.xLabel).replace(/([a-z])([A-Z])/g, "$1-$2");
+  const asChoice = (text: string) => String(text).replace(/checkoutFlow/g, "checkout-flows");
+  const choice = asChoice(String(ctx.xLabel));
 
   return (
     <main className="mx-auto max-w-3xl px-6 py-14">
@@ -55,7 +56,7 @@ export default async function CausalityPage() {
 
       <section className="mt-10">
         <h2 className="text-2xl font-bold">The Latest Audit</h2>
-        <p className="mt-2 max-w-prose text-muted">{String(ctx.narrative)}</p>
+        <p className="mt-2 max-w-prose text-muted">{asChoice(String(ctx.narrative))}</p>
       </section>
 
       <section className="mt-10">
@@ -85,7 +86,7 @@ export default async function CausalityPage() {
             <strong>{answer.advice === "stratify" ? `compare within each level of ${ctx.zLabel}` : `do not split the data by ${ctx.zLabel}`}</strong>
           </li>
         </ul>
-        <p className="mt-3 max-w-prose text-muted">{String(answer.reasoning)}</p>
+        <p className="mt-3 max-w-prose text-muted">{asChoice(String(answer.reasoning))}</p>
       </section>
 
       <section className="mt-10">
@@ -119,8 +120,8 @@ export default async function CausalityPage() {
         </p>
         <p className="mt-3 max-w-prose text-muted">
           {answer.causal
-            ? `Changing ${ctx.xLabel} changes ${ctx.yLabel}: an arrow runs from ${ctx.xLabel} to ${ctx.yLabel}, directly or through ${ctx.zLabel}.`
-            : `The gap between the ${ctx.xLabel} groups does not come from an arrow from ${ctx.xLabel} to ${ctx.yLabel}. It comes from ${ctx.zLabel}.`}
+            ? `Changing ${choice} changes ${ctx.yLabel}: an arrow runs from ${choice} to ${ctx.yLabel}, directly or through ${ctx.zLabel}.`
+            : `The gap between the ${choice} groups does not come from an arrow from ${choice} to ${ctx.yLabel}. It comes from ${ctx.zLabel}.`}
         </p>
       </section>
     </main>
