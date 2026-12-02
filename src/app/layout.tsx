@@ -30,27 +30,23 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={fontVariables} style={themeVars}>
       <body className="flex min-h-screen flex-col">
-        <header className="border-b border-line bg-surface">
-          <div className="mx-auto flex max-w-3xl items-baseline justify-between px-6 py-5">
-            <Link href="/" className="font-heading text-lg font-bold tracking-tight">
-              {profile.displayName}
-            </Link>
-            <nav className="flex gap-5 text-sm font-medium text-muted">
-              <Link href="/" className="transition hover:text-accent">
+        <header className="border-b border-line bg-ink text-surface">
+          <div className="mx-auto flex max-w-3xl items-baseline justify-end px-6 py-5">
+            <nav className="flex gap-5 text-sm font-medium text-surface">
+              <Link href="/" className="transition hover:underline">
                 Home
               </Link>
-              <Link href="/about" className="transition hover:text-accent">
+              <Link href="/about" className="transition hover:underline">
                 About
               </Link>
             </nav>
           </div>
         </header>
         <div className="flex-1">{children}</div>
-        <footer className="border-t border-line">
-          <div className="mx-auto max-w-3xl px-6 py-6 text-sm text-muted">
-            <p>
-              {profile.displayName} · a portfolio of decision services ·{" "}
-              <span className="text-accent">Good Decisions at Any Scale</span>
+        <footer className="border-t border-line bg-ink text-surface">
+          <div className="mx-auto max-w-3xl px-6 py-6 text-center text-sm">
+            <p className="font-semibold">
+            ·    {profile.displayName} · A Portfolio of Decision Services   · Good Decisions at Any Scale ·
             </p>
           </div>
         </footer>

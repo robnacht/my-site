@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { profile } from "@/profile";
 
 export const metadata = { title: `About — ${profile.displayName}` };
@@ -18,7 +19,9 @@ export default function AboutPage() {
           className="h-56 w-56 shrink-0 rounded-2xl border border-line object-cover"
         />
         <div>
-          <h1 className="text-4xl font-bold">{profile.displayName}</h1>
+          <h1 className="text-4xl font-bold">
+            <Link href="/">{profile.displayName}</Link>
+          </h1>
           <p className="mt-2 text-lg text-muted">
             From <span className="font-semibold text-ink">{profile.hometown}</span>
           </p>
