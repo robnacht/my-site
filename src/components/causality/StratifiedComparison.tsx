@@ -33,7 +33,7 @@ export function StratifiedComparison({
           return (
             <div key={g.label}>
               <div className="flex flex-wrap items-baseline justify-between gap-x-4 text-sm">
-                <span className={i === 0 ? "font-bold" : "font-medium"}>{g.label}</span>
+                <span className="font-semibold">{g.label}</span>
                 <span className="tabular-nums text-muted">
                   gap {gap >= 0 ? "+" : ""}
                   {fmt(gap)} ({g.n0 + g.n1} rows)

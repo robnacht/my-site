@@ -16,12 +16,13 @@
 export const paletteChoice = "orchard";
 
 /** ── 2. Pick your font pairing ─────────────────────────────────────────
- * One word from: "editorial" | "geometric" | "classic"
+ * One word from: "poppins" | "editorial" | "geometric" | "classic"
+ *   poppins   — Poppins for titles and body (geometric sans)
  *   editorial — expressive serif headings, clean body (magazine feel)
  *   geometric — modern grotesk headings (tech/startup feel)
  *   classic   — high-contrast serif headings (timeless feel)
  */
-export const fontChoice = "classic";
+export const fontChoice = "poppins";
 
 /** ── 3. (Optional) Override the accent ─────────────────────────────────
  * Set to any CSS color (e.g. "#c2410c" or "rebeccapurple") to replace the
@@ -96,6 +97,7 @@ export const PALETTES: Record<string, Palette> = {
 
 /** Font pairings map to the fonts loaded in src/app/fonts.ts. */
 export const FONT_PAIRINGS: Record<string, { heading: string; body: string }> = {
+  poppins: { heading: "var(--font-poppins)", body: "var(--font-poppins)" },
   editorial: { heading: "var(--font-fraunces)", body: "var(--font-inter)" },
   geometric: { heading: "var(--font-space-grotesk)", body: "var(--font-inter)" },
   classic: { heading: "var(--font-lora)", body: "var(--font-inter)" },

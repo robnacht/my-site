@@ -30,12 +30,12 @@ export function TwoWayTable({
         <tbody>
           <tr>
             <td className={`${cell} text-left font-medium`}>Actually the condition</td>
-            <td className={`${cell} font-bold text-accent`}>{trueFlagged.toLocaleString()}</td>
+            <td className={`${cell} font-semibold text-accent`}>{trueFlagged.toLocaleString()}</td>
             <td className={cell}>{trueMissed.toLocaleString()}</td>
           </tr>
           <tr>
             <td className={`${cell} text-left font-medium`}>Not the condition</td>
-            <td className={`${cell} font-bold`}>{falseFlagged.toLocaleString()}</td>
+            <td className={`${cell} font-semibold`}>{falseFlagged.toLocaleString()}</td>
             <td className={cell}>{truePassed.toLocaleString()}</td>
           </tr>
         </tbody>

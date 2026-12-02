@@ -17,12 +17,15 @@
   --color-accent-ink: var(--accent-ink);
   --font-heading: var(--heading-font);
   --font-body: var(--body-font);
+  /* Labels and UI use semi-bold. font-medium is remapped so it matches. */
+  --font-weight-medium: 600;
 }
 
 body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--body-font);
+  font-weight: 400;
   /* A real typographic rhythm: comfortable measure and line height. */
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
@@ -32,7 +35,19 @@ h1,
 h2,
 h3 {
   font-family: var(--heading-font);
+  font-weight: 700;
   line-height: 1.15;
   letter-spacing: -0.015em;
   text-wrap: balance;
+}
+
+/* Everything that isn't a title or body copy: labels, nav, buttons, emphasis. */
+button,
+nav,
+label,
+th,
+dt,
+strong,
+b {
+  font-weight: 600;
 }

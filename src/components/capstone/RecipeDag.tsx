@@ -166,7 +166,7 @@ export function RecipeDag({
                 y={box.y + 4}
                 fill="var(--surface)"
                 fontSize="12"
-                fontWeight="700"
+                fontWeight="600"
                 textAnchor="middle"
               >
                 {n}

@@ -35,7 +35,7 @@ export function CandidateOutcomes({
           return (
             <div key={c.fraction}>
               <div className="flex flex-wrap items-baseline justify-between gap-x-4 text-sm">
-                <span className={best ? "font-bold text-accent" : "font-medium"}>
+                <span className={best ? "font-semibold text-accent" : "font-medium"}>
                   Stake {Math.round(c.fraction * 100)}% each year{best ? " (recommended)" : ""}
                 </span>
                 <span className="tabular-nums text-muted">
