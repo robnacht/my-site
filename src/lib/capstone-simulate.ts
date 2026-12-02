@@ -17,26 +17,42 @@ import { RUNS, draw, seededRandom, type CapstoneProbe } from "@/lib/capstone-hel
 //   - Work out each "result" node as its `compute` text says.
 // draw(probe, rand, id, center) does one draw for you.
 export function simulateRun(probe: CapstoneProbe, rand: () => number): Record<string, number> | null {
-  const weeks = Number(probe.scenario.params.periodLength);
+  const steps = Number(probe.scenario.params.periodLength);
   const extraBudget = Number(probe.scenario.params.extraBudget);
 
-  // Each channel's average extra revenue per week: drawn once per quarter.
-  const avgSearch = draw(probe, rand, "avg-extra-search");
-  const avgEmail = draw(probe, rand, "avg-extra-email");
+  // Each channel's average extra revenue: drawn once per quarter, in recipe order.
+  // Practice problems swap the channel names (search, email, social, events).
+  const once: Record<string, number> = {};
+  for (const n of probe.dag.nodes) {
+    if (n.repeat !== "once") continue;
+    const center = typeof n.draw?.mean === "string" ? once[n.draw.mean] : undefined;
+    once[n.id] = draw(probe, rand, n.id, center);
+  }
 
-  // Every week: extra revenue varies around that quarter's average.
-  let totalSearch = 0;
-  let totalEmail = 0;
-  for (let w = 0; w < weeks; w++) {
-    totalSearch += draw(probe, rand, "extra-search", avgSearch);
-    totalEmail += draw(probe, rand, "extra-email", avgEmail);
+  // Every week: that channel's extra revenue varies around the average it points to.
+  const totals: Record<string, number> = {};
+  for (const n of probe.dag.nodes) {
+    if (n.repeat === "weekly" || n.repeat === "daily") totals[n.id] = 0;
+  }
+  for (let i = 0; i < steps; i++) {
+    for (const n of probe.dag.nodes) {
+      if (n.repeat !== "weekly" && n.repeat !== "daily") continue;
+      const center = typeof n.draw?.mean === "string" ? once[n.draw.mean] : undefined;
+      totals[n.id] += draw(probe, rand, n.id, center);
+    }
   }
 
   // Net gain = extra revenue over the quarter, minus the extra spending.
-  return {
-    "channel-search": totalSearch - weeks * extraBudget,
-    "channel-email": totalEmail - weeks * extraBudget,
-  };
+  const out: Record<string, number> = {};
+  for (const n of probe.dag.nodes) {
+    if (n.repeat !== "result" || !n.option) continue;
+    let sum = 0;
+    for (const [from, to] of probe.dag.edges) {
+      if (to === n.id) sum += totals[from] ?? 0;
+    }
+    out[n.option] = sum - steps * extraBudget;
+  }
+  return out;
 }
 
 /**
