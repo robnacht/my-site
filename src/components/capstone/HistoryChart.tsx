@@ -14,7 +14,7 @@ const PAD_B = 52;
 const PLOT_W = VB_W - PAD_L - PAD_R;
 const PLOT_H = VB_H - PAD_T - PAD_B;
 
-const FILLS = ["var(--accent)", "#c47a2c", "#155e8f", "#6b3a6b"];
+const FILLS = ["var(--accent)", "#6BB8E8", "#155e8f", "#6b3a6b"];
 
 function formatTick(n: number): string {
   return Math.round(n).toLocaleString("en-US");
