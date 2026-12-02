@@ -99,7 +99,8 @@ export default async function CapstonePage() {
 
       <section className="mt-10">
         <h2 className="font-heading text-2xl font-bold">Recommendation</h2>
-        <Sentence capstone="recommendation">[Sentence: recommendation.]</Sentence>
+        <Sentence capstone="recommendation">Spend the extra money on search. A typical quarter brings in $4,089 on average. 
+          Additonally, search only fails to pay for itself 4 times in 100, which satisfies the team's limit of 1 time in 10.</Sentence>
         <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3">
           <div>
             <dt className="text-sm text-muted">Option</dt>
@@ -149,8 +150,13 @@ export default async function CapstonePage() {
       </section>
 
       <section className="mt-10">
-        <h2 className="font-heading text-2xl font-bold">Both channels</h2>
-        <Sentence>[Sentence: both channels.]</Sentence>
+        <h2 className="font-heading text-2xl font-bold">Comparing Both Channels</h2>
+        <Sentence>Although email's average & stronger quarters perform higher than search's, 
+          email fails to pay for itself 16 times in 100. The revenue increase isn't worth the potential of having more 
+          losing quarters than the team can afford. 
+
+
+        </Sentence>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           {probe.candidates.map((candidate) => {
             const outcome = answer.outcomes[candidate.id];
@@ -174,7 +180,6 @@ export default async function CapstonePage() {
 
       <section className="mt-10">
         <h2 className="font-heading text-2xl font-bold">Simulated quarters</h2>
-        <Sentence>[Sentence: simulated quarters.]</Sentence>
         <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3">
           <Stat label="Runs">{Number(params.runs).toLocaleString("en-US")}</Stat>
           <Stat label="Period">{`${params.periodLength} ${params.periodUnit}`}</Stat>
@@ -192,7 +197,6 @@ export default async function CapstonePage() {
 
       <section className="mt-10">
         <h2 className="font-heading text-2xl font-bold">Past weeks</h2>
-        <Sentence>[Sentence: past weeks.]</Sentence>
         <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3">
           <Stat label="Extra budget">{money(Number(params.extraBudget))}</Stat>
           <Stat label="Weeks">{Number(params.periodLength)}</Stat>
@@ -207,7 +211,6 @@ export default async function CapstonePage() {
 
       <section className="mt-10">
         <h2 className="font-heading text-2xl font-bold">Recipe</h2>
-        <Sentence>[Sentence: recipe.]</Sentence>
         <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3">
           <Stat label="Nodes">{probe.dag.nodes.length}</Stat>
           <Stat label="Edges">{probe.dag.edges.length}</Stat>
@@ -222,8 +225,10 @@ export default async function CapstonePage() {
       </section>
 
       <section className="mt-10" data-capstone="uncertainty">
-        <h2 className="font-heading text-2xl font-bold">How sure</h2>
-        <Sentence>[Sentence: how sure.]</Sentence>
+        <h2 className="font-heading text-2xl font-bold">How Sure</h2>
+        <Sentence>
+          
+          </Sentence>
         {chosen && (
           <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3">
             <Stat label="Choice ahead">{in100(answer.chanceActionBeatsOther)}</Stat>
@@ -234,6 +239,14 @@ export default async function CapstonePage() {
           </dl>
         )}
       </section>
+
+      <section className="mt-10" data-capstone="uncertainty">
+      <h2 className="font-heading text-2xl font-bold">What Would Change the Recommendation?</h2>
+      <Sentence>
+
+
+      </Sentence>
+    </section>
     </main>
   );
 }

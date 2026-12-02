@@ -107,6 +107,7 @@ export function RecipeDag({
   });
   const vbH = cursorY - GAP_Y + PAD;
   const byId = new Map(boxes.map((box) => [box.id, box]));
+  const numberOf = new Map(boxes.map((box, index) => [box.id, index + 1]));
 
   return (
     <figure
@@ -154,21 +155,35 @@ export function RecipeDag({
           );
         })}
 
-        {boxes.map((box) => (
-          <g key={box.id}>
-            <rect x={box.x} y={box.y} width={BOX_W} height={BOX_H} rx="6" fill="#f0f8ff" stroke="var(--ink)" />
-            <text
-              x={box.x + BOX_W / 2}
-              y={box.y + BOX_H / 2 + 4}
-              fill="var(--ink)"
-              fontSize="12"
-              fontWeight="600"
-              textAnchor="middle"
-            >
-              {box.label}
-            </text>
-          </g>
-        ))}
+        {boxes.map((box) => {
+          const n = numberOf.get(box.id) ?? 0;
+          return (
+            <g key={box.id}>
+              <rect x={box.x} y={box.y} width={BOX_W} height={BOX_H} rx="6" fill="#f0f8ff" stroke="var(--ink)" />
+              <circle cx={box.x} cy={box.y} r="11" fill="var(--ink)" />
+              <text
+                x={box.x}
+                y={box.y + 4}
+                fill="var(--surface)"
+                fontSize="12"
+                fontWeight="700"
+                textAnchor="middle"
+              >
+                {n}
+              </text>
+              <text
+                x={box.x + BOX_W / 2}
+                y={box.y + BOX_H / 2 + 4}
+                fill="var(--ink)"
+                fontSize="12"
+                fontWeight="600"
+                textAnchor="middle"
+              >
+                {box.label}
+              </text>
+            </g>
+          );
+        })}
       </svg>
       <ol className="mt-4 list-decimal space-y-4 pl-5 text-sm">
         {boxes.map((box) => {

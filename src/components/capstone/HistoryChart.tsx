@@ -6,11 +6,11 @@ import type { Row } from "@/lib/capstone-helpers";
  */
 
 const VB_W = 680;
-const VB_H = 320;
-const PAD_L = 64;
-const PAD_R = 20;
-const PAD_T = 16;
-const PAD_B = 32;
+const VB_H = 380;
+const PAD_L = 78;
+const PAD_R = 16;
+const PAD_T = 42;
+const PAD_B = 52;
 const PLOT_W = VB_W - PAD_L - PAD_R;
 const PLOT_H = VB_H - PAD_T - PAD_B;
 
@@ -54,6 +54,11 @@ export function HistoryChart({ history }: { history: Row[] }) {
   const span = hi - lo || 1;
   const yOf = (revenue: number) => PAD_T + ((hi - revenue) / span) * PLOT_H;
   const xOf = (index: number) => PAD_L + ((index + 0.5) / Math.max(groups.length, 1)) * PLOT_W;
+  const axisNameX = groups.length >= 2 ? (xOf(0) + xOf(groups.length - 1)) / 2 : PAD_L + PLOT_W / 2;
+  const legendW = 96;
+  const legendH = 16 + channels.length * 20;
+  const legendX = PAD_L + PLOT_W - legendW;
+  const legendY = PAD_T + 8;
   const step = 2_000;
   const ticks: number[] = [];
   for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) ticks.push(v);
@@ -64,34 +69,33 @@ export function HistoryChart({ history }: { history: Row[] }) {
       data-points={history.length}
       className="mt-8 rounded-lg border border-line bg-surface p-4"
     >
-      <ul className="mb-2 flex flex-wrap justify-center gap-x-6 gap-y-1 text-sm font-medium text-ink">
-        {channels.map((channel, index) => (
-          <li key={channel} className="flex items-center gap-2">
-            <span
-              className="inline-block h-3 w-3 rounded-full"
-              style={{ background: FILLS[index] ?? "var(--accent)" }}
-              aria-hidden="true"
-            />
-            {labelFor(channel)}
-          </li>
-        ))}
-      </ul>
       <svg
         viewBox={`0 0 ${VB_W} ${VB_H}`}
         className="h-auto w-full"
         role="img"
-        aria-label={`History chart. ${history.length} weeks. Color shows ${channels.map(labelFor).join(" and ")}.`}
+        aria-label={`High vs Low Spend for Both Channels. ${history.length} weeks. Color shows ${channels.map(labelFor).join(" and ")}.`}
       >
-        <title>{`History chart. ${history.length} weeks.`}</title>
+        <title>High vs Low Spend for Both Channels</title>
         <text
-          x={14}
+          x={VB_W / 2}
+          y={24}
+          fill="var(--ink)"
+          fontSize="16"
+          fontWeight="700"
+          textAnchor="middle"
+          textDecoration="underline"
+        >
+          High vs Low Spend for Both Channels
+        </text>
+        <text
+          x={18}
           y={PAD_T + PLOT_H / 2}
           fill="var(--muted)"
           fontSize="12"
           textAnchor="middle"
-          transform={`rotate(-90 14 ${PAD_T + PLOT_H / 2})`}
+          transform={`rotate(-90 18 ${PAD_T + PLOT_H / 2})`}
         >
-          revenue
+          Revenue (Dollars)
         </text>
 
         {ticks.map((tick) => (
@@ -112,7 +116,7 @@ export function HistoryChart({ history }: { history: Row[] }) {
         {groups.map((spend, index) => (
           <g key={spend}>
             <text x={xOf(index)} y={PAD_T + PLOT_H + 18} fill="var(--muted)" fontSize="12" textAnchor="middle">
-              {spend}
+              {labelFor(spend)}
             </text>
             {channels.map((channel, channelIndex) => {
               const members = rows.filter((row) => row.channel === channel && row.spend === spend);
@@ -132,6 +136,30 @@ export function HistoryChart({ history }: { history: Row[] }) {
             })}
           </g>
         ))}
+
+        <text x={axisNameX} y={PAD_T + PLOT_H + 38} fill="var(--ink)" fontSize="12" fontWeight="600" textAnchor="middle">
+          Spend
+        </text>
+
+        <g>
+          <rect
+            x={legendX}
+            y={legendY}
+            width={legendW}
+            height={legendH}
+            rx="4"
+            fill="var(--surface)"
+            stroke="var(--ink)"
+          />
+          {channels.map((channel, index) => (
+            <g key={channel}>
+              <circle cx={legendX + 16} cy={legendY + 16 + index * 20} r="4.5" fill={FILLS[index] ?? "var(--accent)"} />
+              <text x={legendX + 28} y={legendY + 20 + index * 20} fill="var(--ink)" fontSize="12">
+                {labelFor(channel)}
+              </text>
+            </g>
+          ))}
+        </g>
       </svg>
     </figure>
   );
