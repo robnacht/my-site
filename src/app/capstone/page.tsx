@@ -226,7 +226,7 @@ export default async function CapstonePage() {
 
       <section className="mt-10" data-capstone="uncertainty">
         <h2 className="font-heading text-2xl font-bold">How Sure</h2>
-        <Sentence> Search's 90% range for net gain ranged from $185 to $7,969, white emails was -#3,738 to $15,108 net gain.
+        <Sentence> In 9 out of 10 quarters, search's net gain ranged from $185 to $7,969, while emails were between -$3,738 to $15,108 net gain.
           Within the same quarter, search outperforms email in 40 out of 100 times. Search has an average of $807.50 from the 
           four 'high-spend' weeks. Including another quarter of high spend weeks would change the average, and potentially move 
           the extra budget elsewhere, just running the simulation more would not affect results.
